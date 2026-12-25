@@ -115,18 +115,24 @@ class Question(models.Model):
 
 
 # Add Choice model, that defines all the choices for a question's answer
+# Added _str__() method to write out Choice's content
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     content = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
-
+	
+    def __str__(self):
+        return self.content
 
 # Submission Model that records exam submissions per Course
+# Added _str__() method to write out Submission's content
 # One enrollment could have multiple submission
 # One submission could have multiple choices
 # One choice could belong to multiple submissions
 class Submission(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
     choices = models.ManyToManyField(Choice)
-
+   
+	def __str__(self):
+        return f"Submission {self.id} - Enrollment {self.enrollment.id}"
 
